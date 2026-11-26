@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استمارة خدام كنيسة السيدة العذراء مريم بالزيتون</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#d9eefd,#fbfdff);font:600 18px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#0b3a5e;text-align:center}button{font:inherit;margin-top:14px;padding:10px 26px;border:0;border-radius:12px;background:#2b8fd6;color:#fff}</style>
+</head>
+<body>
+<div id="m">جارٍ تحميل الاستمارة...</div>
+<script>
+// الصفحة دي بتجيب الاستمارة كاملة من برنامج الكنيسة على جوجل وتعرضها،
+// علشان تفتح دايمًا من أي موبايل أو متصفح (حتى لو فاتح أكتر من حساب جوجل).
+var API = 'https://script.google.com/macros/s/AKfycbxucv55pQMXvhif-SKEoew8e6vgA9fz0WT3I2Nj5LajA2OGxtfA1mdEyHlPMeGUH2fqxw/exec';
+function q(k) { var m = location.search.match(new RegExp('[?&]' + k + '=([^&#]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+function go() {
+  document.getElementById('m').textContent = 'جارٍ تحميل الاستمارة...';
+  fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: 'apiPage', args: [q('c'), q('s')] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j.error || !j.result) throw new Error(j.error || 'empty'); document.open(); document.write(j.result); document.close(); })
+    .catch(function () { document.getElementById('m').innerHTML = 'تعذر الاتصال بالإنترنت.<br><button onclick="go()">حاول مرة أخرى</button>'; });
+}
+go();
+</script>
+</body>
+</html>
