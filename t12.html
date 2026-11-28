@@ -34,7 +34,7 @@ function go() {
   var cached = null;
   if (CK) { try { var o = JSON.parse(localStorage.getItem(CK) || 'null'); if (o && Date.now() - o.t < 3 * 86400000) cached = o.h; } catch (e) {} }
   var fresh = load().then(function (h) { if (CK) { try { localStorage.setItem(CK, JSON.stringify({ t: Date.now(), h: h })); } catch (e) {} } return h; });
-  if (cached) { show(cached); return; }
+  if (cached) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { show(cached); }); else show(cached); return; }
   fresh.then(show).catch(function () { document.getElementById('m').innerHTML = 'تعذر الاتصال بالإنترنت.<br><button onclick="go()">حاول مرة أخرى</button>'; });
 }
 go();
