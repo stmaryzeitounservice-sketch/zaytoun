@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https://*.googleusercontent.com https://drive.google.com; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>استمارة خدام كنيسة السيدة العذراء مريم بالزيتون</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#d9eefd,#fbfdff);font:600 18px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#0b3a5e;text-align:center}button{font:inherit;margin-top:14px;padding:10px 26px;border:0;border-radius:12px;background:#2b8fd6;color:#fff}</style>
+</head>
+<body>
+<div id="m">جارٍ تحميل الاستمارة...</div>
+<script>
+// الصفحة دي بتجيب الاستمارة كاملة من برنامج الكنيسة على جوجل وتعرضها،
+// علشان تفتح دايمًا من أي موبايل أو متصفح (حتى لو فاتح أكتر من حساب جوجل).
+// السرعة: الاستمارة العامة (من غير رابط خاص) بتتحفظ على الجهاز وتفتح فورًا، والنسخة الجديدة بتتجاب في الخلفية للمرة الجاية.
+// الحماية: سياسة CSP فوق بتمنع الصفحة من الاتصال بأي موقع غير برنامج الكنيسة على جوجل.
+var API = 'https://script.google.com/macros/s/AKfycbxucv55pQMXvhif-SKEoew8e6vgA9fz0WT3I2Nj5LajA2OGxtfA1mdEyHlPMeGUH2fqxw/exec';
+var VER = '12';
+function q(k) { var m = location.search.match(new RegExp('[?&]' + k + '=([^&#]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+var C = q('c'), S = q('s');
+// الروابط الخاصة (استكمال خادم ?c= أو استمارة خدمة ?s=) مبتتحفظش على الجهاز أبدًا
+var CK = (!C && !S) ? 'zaytoun_page_' + VER : '';
+function show(html) { document.open(); document.write(html); document.close(); }
+function load() {
+  return fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: 'apiPage', args: [C, S] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j.error || !j.result) throw new Error(j.error || 'empty'); return j.result; });
+}
+function go() {
+  document.getElementById('m').textContent = 'جارٍ تحميل الاستمارة...';
+  var cached = null;
+  if (CK) { try { var o = JSON.parse(localStorage.getItem(CK) || 'null'); if (o && Date.now() - o.t < 3 * 86400000) cached = o.h; } catch (e) {} }
+  var fresh = load().then(function (h) { if (CK) { try { localStorage.setItem(CK, JSON.stringify({ t: Date.now(), h: h })); } catch (e) {} } return h; });
+  if (cached) { show(cached); return; }
+  fresh.then(show).catch(function () { document.getElementById('m').innerHTML = 'تعذر الاتصال بالإنترنت.<br><button onclick="go()">حاول مرة أخرى</button>'; });
+}
+go();
+</script>
+</body>
+</html>
